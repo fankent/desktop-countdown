@@ -1,5 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 # Build with:  .venv\Scripts\pyinstaller.exe --noconfirm --clean CountdownBar.spec
+# Output:      dist/CountdownBar/CountdownBar.exe + dist/CountdownBar/_internal/
+# onedir keeps the Qt DLLs as separate, replaceable files (LGPL compliance).
 
 a = Analysis(
     ['main.py'],
@@ -35,9 +37,8 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.datas,
     [],
+    exclude_binaries=True,
     name='CountdownBar',
     debug=False,
     bootloader_ignore_signals=False,
@@ -53,4 +54,14 @@ exe = EXE(
     entitlements_file=None,
     icon=['assets/app.ico'],
     version='version_info.txt',
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    upx_exclude=[],
+    name='CountdownBar',
 )

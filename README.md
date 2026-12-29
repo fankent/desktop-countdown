@@ -6,7 +6,7 @@
 
 ## 下载与运行
 
-到本仓库的 **Releases** 页面下载最新版 `CountdownBar.exe`（Windows 10/11 64 位，单文件约 35 MB，无需安装 Python 或其它依赖），双击即可运行。源码仓库不含二进制文件。
+到本仓库的 **Releases** 页面下载最新版 `CountdownBar-*-Windows-x64.zip`，解压后运行目录内的 `CountdownBar.exe`（Windows 10/11 64 位，无需安装 Python 或其它依赖）。请将 `CountdownBar.exe` 与 `_internal/` 保持在同一目录，不要单独移动 exe。源码仓库不含二进制文件。
 
 > 可执行文件未做商业代码签名，首次启动时 Windows SmartScreen 可能提示“已保护你的电脑”，点击“更多信息 → 仍要运行”即可。
 
@@ -111,7 +111,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 # 安装依赖、跑单测�
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests   # 纯逻辑单元测试
 .\.venv\Scripts\python.exe tools\smoke_test.py             # 真实桌面端到端测试（需交互式 Windows 会话）
-.\.venv\Scripts\python.exe tools\test_exe.py               # 验证打包后的 dist\CountdownBar.exe
+.\.venv\Scripts\python.exe tools\test_exe.py               # 验证打包后的 dist\CountdownBar\CountdownBar.exe
 .\.venv\Scripts\python.exe tools\capture_readme_assets.py  # 重新生成全部 README 配图
 ```
 
@@ -123,4 +123,4 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 # 安装依赖、跑单测�
 
 ## 许可证
 
-本项目原创代码采用 [MIT License](LICENSE)。第三方组件保留各自许可证，完整清单见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，全文位于 `licenses/`。核心约束：PySide6 / Qt 6 按 **LGPL-3.0-only** 选项使用，PyInstaller 为 GPL-2.0-or-later + Bootloader Exception。分发打包后的 exe 时需随附 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `licenses/`，并保留接收者替换 Qt 库的能力；当前 `--onefile` 模式会把 Qt 运行库解压到临时目录，按 LGPL 对外分发二进制建议先改为 `--onedir`。仅分发源码或本地自用不受此限制。
+本项目原创代码采用 [MIT License](LICENSE)。第三方组件保留各自许可证，完整清单见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，全文位于 `licenses/`。核心约束：PySide6 / Qt 6 按 **LGPL-3.0-only** 选项使用，PyInstaller 为 GPL-2.0-or-later + Bootloader Exception。分发打包后的程序时需随附 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `licenses/`。构建采用 PyInstaller `--onedir` 布局，Qt 运行库以独立 DLL 形式位于 `_internal/`，接收者可直接替换；发布压缩包内已包含这些许可文件。仅分发源码或本地自用不受此限制。

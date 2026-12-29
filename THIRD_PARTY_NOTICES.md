@@ -29,7 +29,7 @@ PyInstaller 的 Bootloader Exception 明确允许将 bootloader 与应用程序�
    - 官方许可说明：https://doc.qt.io/qtforpython-6/licenses.html
 3. 接收者应能替换 Qt 库或与修改版重新链接（LGPL-3.0 第 4 条 d 款）。
 
-> **已知合规提示**：`CountdownBar.spec` 当前使用 PyInstaller `--onefile` 模式，Qt 运行库在启动时解压到临时目录。更稳妥的做法是改为 `--onedir`，让 `dist/CountdownBar/_internal/` 下的 Qt DLL 保持独立、可直接替换。若按 LGPL 选项对外分发二进制，建议先完成该改造；仅分发源码或本地自用不受此限制。详见 README 的「许可证」章节。
+> **合规实现**：`CountdownBar.spec` 使用 PyInstaller `--onedir` 布局，Qt 运行库以独立 DLL 形式位于 `dist/CountdownBar/_internal/`（及发布包解压后的同目录），接收者可直接替换，满足 LGPL-3.0 第 4 条 d 款。发布压缩包同时随附 `LICENSE`、本文件与 `licenses/`。详见 README 的「许可证」章节。
 
 ## licenses/ 目录
 

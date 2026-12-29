@@ -1,4 +1,4 @@
-# Rebuild CountdownBar.exe from source.
+# Rebuild the onedir distribution (dist/CountdownBar/) from source.
 # Usage:  powershell -ExecutionPolicy Bypass -File .\build.ps1
 $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
@@ -21,4 +21,5 @@ if ($LASTEXITCODE -ne 0) { throw "Unit tests failed." }
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller build failed." }
 
 Write-Host ""
-Write-Host "Build finished: $(Join-Path $PSScriptRoot 'dist\CountdownBar.exe')"
+Write-Host "Build finished: $(Join-Path $PSScriptRoot 'dist\CountdownBar\CountdownBar.exe')"
+Write-Host "Qt DLLs remain replaceable in $(Join-Path $PSScriptRoot 'dist\CountdownBar\_internal\')"

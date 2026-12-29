@@ -22,7 +22,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe tools\smoke_test.py
 ```
 
-`tools\smoke_test.py` 需要交互式 Windows 桌面会话，因此不在 CI 中运行；`tools\test_exe.py` 还需要先构建出 `dist\CountdownBar.exe`。
+`tools\smoke_test.py` 需要交互式 Windows 桌面会话，因此不在 CI 中运行；`tools\test_exe.py` 还需要先执行 `build.ps1` 构建出 `dist\CountdownBar\CountdownBar.exe`。两个脚本都会把桌面截图写入 `screenshots/`，其中部分文件名与 README 配图同名；**提交前务必运行 `tools\capture_readme_assets.py` 重新生成干净的配图**，避免把桌面或浏览器内容带入仓库。
 
 ## 约定
 

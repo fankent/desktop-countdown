@@ -16,7 +16,7 @@ from ctypes import wintypes
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXE = ROOT / "dist" / "CountdownBar.exe"
+EXE = ROOT / "dist" / "CountdownBar" / "CountdownBar.exe"
 SHOTS = ROOT / "screenshots"
 
 try:
@@ -32,9 +32,8 @@ user32 = ctypes.windll.user32
 def find_main_window(title: str = "桌面倒计时") -> int:
     """Largest visible window with the app title.
 
-    PyInstaller's onefile bootloader runs the real app in a child process, so
-    matching by PID of ``Popen`` is unreliable. The overlay tool windows share
-    the application title, hence the "largest area" rule picks the panel.
+    The overlay tool windows share the application title, hence the
+    "largest area" rule picks the panel without relying on the process ID.
     """
     found: list[tuple[int, int]] = []
 
