@@ -1,0 +1,19 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      # tests/test_core.py only imports countdown_bar.core, which has no Qt dependency.
+      # Desktop end-to-end tests need an interactive Windows session and stay local.
+      - name: Run pure-logic unit tests
+        run: python -m unittest discover -s tests -v

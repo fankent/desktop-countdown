@@ -1,0 +1,35 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Build artifacts -- binaries are published as GitHub Release assets, not in git
+build/
+dist/
+*.exe
+*.msi
+*.msix
+*.zip
+*.spec.bak
+
+# Local workspace / private design files
+.workbuddy/
+*.miora
+
+# Test and build scratch output
+smoke_log.txt
+pyinstaller_log.txt
+*.log
+screenshots/exe_*.png
+screenshots/desktop_*.png
+screenshots/bar_*.png
+screenshots/probe_*.png
+
+# OS and editor
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
